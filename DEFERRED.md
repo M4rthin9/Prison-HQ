@@ -25,3 +25,29 @@ Anything discovered but not built, plus the decisions that shape later phases.
 | DOC identity SSO                                                         | Decision #1 chose local auth for v1.                                                                            | Post-launch    |
 | Slip verification aggregator integration                                 | Decision #2 chose manual.                                                                                       | Post-launch    |
 | Inmate account balance integration                                       | Decision #4 chose record-only.                                                                                  | Post-launch    |
+
+## Phase 1 — schema notes
+
+Columns and constraints that go beyond the §4 sketch, and why:
+
+| Change                                                                   | Reason                                                                                                                                                                              |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `orders.delivered_by`, `.cancelled_at`, `.cancel_reason`                 | Decision #6: delivery is a staff action, so a delivered order names its actor. A `CHECK` ties `delivered_at` and `delivered_by` together.                                           |
+| `payments.user_id`, `.prison_id`, `.rail`                                | §5.11 filters the ledger by เรือนจำ, and scoping needs `prison_id` on the row itself. `rail` records which PromptPay rail generated the QR.                                         |
+| `deposits.rejection_reason`                                              | `rejected` is meaningless without one; enforced by `CHECK`.                                                                                                                         |
+| `letters.failure_reason`, `letter_packages`/`letters`.`updated_at`       | Print failures need a cause, and every mutable row needs `updated_at`.                                                                                                              |
+| `deposit_cards UNIQUE(user_id, inmate_id)`                               | One card per relative↔inmate pair.                                                                                                                                                  |
+| `settings.id` + two partial unique indexes                               | SQLite treats NULLs as distinct in a UNIQUE, so `UNIQUE(key, prison_id)` would allow duplicate global rows. Split into `WHERE prison_id IS NULL` and `WHERE prison_id IS NOT NULL`. |
+| `visit_bookings` unique index is partial (`WHERE status <> 'cancelled'`) | A plain `UNIQUE(inmate_id, visit_date, session)` would stop a relative rebooking after cancelling.                                                                                  |
+| `shops.kind` values `vocational \| prison_product \| general`            | The diagram names ร้านฝึกอาชีพ / ผลิตภัณฑ์จากเรือนจำ but no enum. Added to `packages/shared/enums.ts` with Thai labels.                                                             |
+| `deposit_cards.status` values `requested \| active \| revoked`           | Same: §4 has a status column with no vocabulary.                                                                                                                                    |
+| No `idempotency` table                                                   | §4 marks it KV with a 24h TTL. It lives in the `IDEMPOTENCY` KV namespace, not D1.                                                                                                  |
+
+Open items from Phase 1:
+
+| Item                                                                            | Why                                                                                                                     | Revisit        |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Seeded `password_hash` is the literal `SEED-PLACEHOLDER-NO-LOGIN-UNTIL-PHASE-2` | No Argon2id yet, and no login route that would accept it. Phase 2 must reseed real hashes before any admin login ships. | Phase 2        |
+| Order number uses the **Buddhist-era** two-digit year (`ORD-6908-…`)            | Matches the `xxx/68` convention in the report spec; confirm before order numbers reach real users.                      | Before Phase 6 |
+| แดน 9 at Klong Prem has no visit slot                                           | The matrix in §5.8 never lists zone 9. Seeded as-is; confirm it is intentional and not a gap in the source table.       | Before Phase 8 |
+| Settings keys are literal strings in the seed                                   | The typed registry (`packages/shared/settings.ts`) is Phase 3 work; these rows are the data it will validate.           | Phase 3        |

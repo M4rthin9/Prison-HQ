@@ -63,6 +63,17 @@ Cloudflare Workers · D1 (raw SQL, thin helper, no heavy ORM) · KV · R2 (priva
 never `$:` or `export let`) · Tailwind v4 · ECharts · SvelteKit `adapter-cloudflare` for LIFF
 · Vitest + `@cloudflare/vitest-pool-workers` · Playwright · Anuphan + Inter.
 
+## Local database
+
+```
+pnpm db:reset   # drop local D1 state, replay every migration
+pnpm db:seed    # regenerate .seed.generated.sql and load it
+pnpm db:docs    # regenerate docs/schema.md from the applied schema
+```
+
+Migrations live in `migrations/` and are read by both wrangler and the worker
+tests, so a test can never run against a schema the deploy does not have.
+
 ## Confirmed product decisions
 
 See `DEFERRED.md` § Decisions. Short form:

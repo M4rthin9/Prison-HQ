@@ -11,7 +11,12 @@
     "test": "vitest run",
     "lint": "eslint src test",
     "typecheck": "tsc -p tsconfig.json",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "db:migrate": "wrangler d1 migrations apply prison-hq-dev --local",
+    "db:reset": "node scripts/reset-local-db.mjs && wrangler d1 migrations apply prison-hq-dev --local",
+    "db:seed": "tsx seed/seed.ts && wrangler d1 execute prison-hq-dev --local --file .seed.generated.sql",
+    "db:docs": "node scripts/schema-docs.mjs",
+    "db:query": "wrangler d1 execute prison-hq-dev --local --command"
   },
   "dependencies": {
     "@prison-hq/shared": "workspace:*",
@@ -22,6 +27,7 @@
     "@cloudflare/vitest-pool-workers": "^0.22.0",
     "@cloudflare/workers-types": "^5.20260823.1",
     "vitest": "^4.1.0",
-    "wrangler": "^4.125.0"
+    "wrangler": "^4.125.0",
+    "tsx": "^4.19.2"
   }
 }

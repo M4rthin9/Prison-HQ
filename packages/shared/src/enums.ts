@@ -132,3 +132,21 @@ export const VISIT_SESSION_LABEL_TH: Record<VisitSession, string> = {
   am: 'เช้า',
   pm: 'บ่าย'
 };
+
+export const SHOP_KINDS = ['vocational', 'prison_product', 'general'] as const;
+export type ShopKind = (typeof SHOP_KINDS)[number];
+export const shopKindSchema = enumOf(SHOP_KINDS);
+export const SHOP_KIND_LABEL_TH: Record<ShopKind, string> = {
+  vocational: 'ร้านฝึกอาชีพ',
+  prison_product: 'ผลิตภัณฑ์จากเรือนจำ',
+  general: 'ร้านค้าทั่วไป'
+};
+
+export const DEPOSIT_CARD_STATUSES = ['requested', 'active', 'revoked'] as const;
+export type DepositCardStatus = (typeof DEPOSIT_CARD_STATUSES)[number];
+export const depositCardStatusSchema = enumOf(DEPOSIT_CARD_STATUSES);
+export const DEPOSIT_CARD_STATUS_LABEL_TH: Record<DepositCardStatus, string> = {
+  requested: 'รอทำบัตร',
+  active: 'ใช้งานได้',
+  revoked: 'ยกเลิกแล้ว'
+};

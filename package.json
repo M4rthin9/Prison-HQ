@@ -14,7 +14,11 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:migrate": "pnpm --filter @prison-hq/api db:migrate",
+    "db:reset": "pnpm --filter @prison-hq/api db:reset",
+    "db:seed": "pnpm --filter @prison-hq/api db:seed",
+    "db:docs": "pnpm --filter @prison-hq/api db:docs"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",
