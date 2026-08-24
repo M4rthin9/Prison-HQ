@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+/* Font files land in static/fonts/ in Phase 5; see apps/admin/src/app.css. */
+@theme {
+  --font-sans: 'Anuphan', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+}

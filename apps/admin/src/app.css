@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/*
+ * Anuphan (Thai) + Inter (Latin). Drop the woff2 files into public/fonts/ and
+ * uncomment the @font-face blocks — Phase 0 ships the token, Phase 3 ships the
+ * files, so no build breaks on a missing asset in the meantime.
+ *
+ * @font-face { font-family: 'Anuphan'; src: url('/fonts/Anuphan-Variable.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; }
+ * @font-face { font-family: 'Inter'; src: url('/fonts/Inter-Variable.woff2') format('woff2-variations'); font-weight: 100 900; font-display: swap; }
+ */
+
+@theme {
+  --font-sans: 'Anuphan', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+}

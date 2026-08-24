@@ -1,0 +1,31 @@
+{
+  "name": "@prison-hq/liff",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5174",
+    "deploy": "wrangler deploy",
+    "test": "vitest run --passWithNoTests",
+    "lint": "eslint src",
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@prison-hq/shared": "workspace:*",
+    "@prison-hq/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-cloudflare": "^7.2.9",
+    "@sveltejs/kit": "^2.70.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "svelte": "^5.56.10",
+    "svelte-check": "^4.7.6",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.125.0"
+  }
+}

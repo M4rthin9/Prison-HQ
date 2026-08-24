@@ -1,0 +1,21 @@
+# Copy to .dev.vars (gitignored). Never commit real values.
+# Production values go in `wrangler secret put <NAME>`.
+
+# Session signing key for admin + LIFF session JWTs (Phase 2).
+SESSION_SECRET="dev-only-change-me"
+
+# LINE Login / LIFF (Phase 2, 5). Obtain from the LINE Developers console.
+LINE_CHANNEL_ID=""
+LINE_CHANNEL_SECRET=""
+LINE_LIFF_ID=""
+
+# LINE Messaging API push notifications (Phase 13).
+LINE_MESSAGING_ACCESS_TOKEN=""
+
+# ImageKit — public product/news images (Phase 3).
+IMAGEKIT_PUBLIC_KEY=""
+IMAGEKIT_PRIVATE_KEY=""
+IMAGEKIT_URL_ENDPOINT=""
+
+# PromptPay merchant target; rail (tag29|tag30) lives in the settings registry (Phase 6).
+PROMPTPAY_TARGET=""

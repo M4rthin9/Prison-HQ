@@ -1,0 +1,81 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prison-hq-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Placeholder resource ids. Create the real ones with:
+  //   wrangler d1 create prison-hq-dev
+  //   wrangler kv namespace create SESSIONS
+  //   wrangler r2 bucket create prison-hq-private-dev
+  // then paste the ids here. Ids are not secrets.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prison-hq-dev",
+      "database_id": "REPLACE_WITH_D1_ID",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "SESSIONS", "id": "REPLACE_WITH_KV_ID" },
+    { "binding": "CACHE", "id": "REPLACE_WITH_KV_ID" },
+    { "binding": "IDEMPOTENCY", "id": "REPLACE_WITH_KV_ID" }
+  ],
+  "r2_buckets": [{ "binding": "PRIVATE_FILES", "bucket_name": "prison-hq-private-dev" }],
+
+  "vars": {
+    "ENVIRONMENT": "dev",
+    "ADMIN_ORIGIN": "http://localhost:5173",
+    "LIFF_ORIGIN": "http://localhost:5174"
+  },
+
+  "env": {
+    "staging": {
+      "name": "prison-hq-api-staging",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "prison-hq-staging",
+          "database_id": "REPLACE_WITH_D1_ID",
+          "migrations_dir": "../../migrations"
+        }
+      ],
+      "kv_namespaces": [
+        { "binding": "SESSIONS", "id": "REPLACE_WITH_KV_ID" },
+        { "binding": "CACHE", "id": "REPLACE_WITH_KV_ID" },
+        { "binding": "IDEMPOTENCY", "id": "REPLACE_WITH_KV_ID" }
+      ],
+      "r2_buckets": [{ "binding": "PRIVATE_FILES", "bucket_name": "prison-hq-private-staging" }],
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "ADMIN_ORIGIN": "https://admin-staging.example.invalid",
+        "LIFF_ORIGIN": "https://liff-staging.example.invalid"
+      }
+    },
+    "prod": {
+      "name": "prison-hq-api-prod",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "prison-hq-prod",
+          "database_id": "REPLACE_WITH_D1_ID",
+          "migrations_dir": "../../migrations"
+        }
+      ],
+      "kv_namespaces": [
+        { "binding": "SESSIONS", "id": "REPLACE_WITH_KV_ID" },
+        { "binding": "CACHE", "id": "REPLACE_WITH_KV_ID" },
+        { "binding": "IDEMPOTENCY", "id": "REPLACE_WITH_KV_ID" }
+      ],
+      "r2_buckets": [{ "binding": "PRIVATE_FILES", "bucket_name": "prison-hq-private-prod" }],
+      "vars": {
+        "ENVIRONMENT": "prod",
+        "ADMIN_ORIGIN": "https://admin.example.invalid",
+        "LIFF_ORIGIN": "https://liff.example.invalid"
+      }
+    }
+  }
+}

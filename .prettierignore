@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+.svelte-kit
+.wrangler
+.turbo
+pnpm-lock.yaml
+migrations
+PLAN.md

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prison-hq-liff",
+  "main": ".svelte-kit/cloudflare/_worker.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" },
+  "observability": { "enabled": true },
+  "vars": { "PUBLIC_API_URL": "http://localhost:8787" },
+  "env": {
+    "staging": {
+      "name": "prison-hq-liff-staging",
+      "assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" },
+      "vars": { "PUBLIC_API_URL": "https://api-staging.example.invalid" }
+    },
+    "prod": {
+      "name": "prison-hq-liff-prod",
+      "assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" },
+      "vars": { "PUBLIC_API_URL": "https://api.example.invalid" }
+    }
+  }
+}
